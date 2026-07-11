@@ -6,10 +6,9 @@ Designed with a clean, bespoke developer interface (featuring dark mode sidebar 
 
 ---
 
-## 🚀 Live Deployments
+## 🚀 Live Deployment
 
-*   **Production API Backend**: [https://nexusai-backend-1epd.onrender.com](https://nexusai-backend-1epd.onrender.com)
-*   **Production Frontend Console**: *Currently deploying to static hosting*
+*   **Production Console**: [https://nexusai-kryj.onrender.com/](https://nexusai-kryj.onrender.com/)
 
 ---
 

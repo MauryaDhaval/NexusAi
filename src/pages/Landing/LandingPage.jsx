@@ -5,6 +5,7 @@ import { Bot, Key, BarChart3, MessageSquareText, Code2, ArrowRight, ShieldCheck,
 
 const LandingPage = () => {
   const { isAuthenticated } = useAuth();
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 selection:bg-indigo-100 selection:text-indigo-900 font-sans">
@@ -105,7 +106,7 @@ const LandingPage = () => {
                 </div>
                 <div className="bg-slate-900 text-emerald-400 p-5 rounded-xl font-mono text-xs shadow-inner flex-1 w-full overflow-x-auto leading-relaxed border border-slate-800">
                   <span className="text-slate-500">// Check rate limit usage telemetry</span><br />
-                  <span className="text-violet-400">curl</span> -X POST http://localhost:8081/chat/send-message \<br />
+                  <span className="text-violet-400">curl</span> -X POST {apiBaseUrl}/chat/send-message \<br />
                   &nbsp;&nbsp;-H <span className="text-emerald-400">"x-api-key: sk_live_nano8923..."</span> \<br />
                   &nbsp;&nbsp;-d <span className="text-emerald-400">{"'{\"message\": \"Hello Nexus!\"}'"}</span>
                 </div>
