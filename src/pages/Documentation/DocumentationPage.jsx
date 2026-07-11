@@ -14,17 +14,18 @@ const DocumentationPage = () => {
     return 'sk_live_your_api_key_here';
   };
 
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
   const currentKey = getActiveKeyValue();
 
   const snippets = {
-    curl: `curl -X POST http://localhost:8081/chat/send-message \\
+    curl: `curl -X POST ${apiBaseUrl}/chat/send-message \\
   -H "Content-Type: application/json" \\
   -H "x-api-key: ${currentKey}" \\
   -d '{"message": "Hello Nexus AI!"}'`,
     
     axios: `import axios from 'axios';
 
-const url = 'http://localhost:8081/chat/send-message';
+const url = '${apiBaseUrl}/chat/send-message';
 const payload = {
   message: 'Hello Nexus AI!'
 };
@@ -41,7 +42,7 @@ axios.post(url, payload, { headers })
     console.error('Error:', error.response?.data?.message || error.message);
   });`,
     
-    fetch: `const url = 'http://localhost:8081/chat/send-message';
+    fetch: `const url = '${apiBaseUrl}/chat/send-message';
 const payload = {
   message: 'Hello Nexus AI!'
 };
@@ -64,7 +65,7 @@ fetch(url, {
     
     python: `import requests
 
-url = "http://localhost:8081/chat/send-message"
+url = "${apiBaseUrl}/chat/send-message"
 headers = {
     "x-api-key": "${currentKey}",
     "Content-Type": "application/json"
@@ -178,7 +179,7 @@ except Exception as e:
             <div className="p-3 bg-slate-50 border border-slate-100 rounded-xl">
               <div className="flex items-center gap-3 font-mono text-xs">
                 <span className="px-2.5 py-1 bg-green-100 text-green-800 font-extrabold rounded-md uppercase">POST</span>
-                <span className="text-slate-700 select-all font-semibold break-all">http://localhost:8081/chat/send-message</span>
+                <span className="text-slate-700 select-all font-semibold break-all">{apiBaseUrl}/chat/send-message</span>
               </div>
             </div>
 

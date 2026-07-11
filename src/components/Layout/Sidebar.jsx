@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Bot, BarChart3, Key, MessageSquareText, LogOut, User as UserIcon, BookOpen, ChevronsUpDown } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ onSidebarLinkClick }) => {
   const { user, logout } = useAuth();
   const location = useLocation();
 
@@ -42,6 +42,7 @@ const Sidebar = () => {
             <Link
               key={item.path}
               to={item.path}
+              onClick={onSidebarLinkClick}
               className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border border-transparent ${
                 isActive
                   ? 'bg-slate-900 text-white shadow-sm border-slate-950'

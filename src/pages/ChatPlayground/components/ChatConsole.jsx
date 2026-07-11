@@ -99,7 +99,7 @@ const ChatConsole = ({ sessionKey, activeKeyDetails, onDisconnect }) => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-6.5rem)] bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+    <div className="flex flex-col h-[75vh] md:h-[calc(100vh-6.5rem)] bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
       
       {/* Active Session Top Banner */}
       <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
